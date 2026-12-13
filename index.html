@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Arafat Hossen | Statistics and Public Health Research</title>
+<meta name="description" content="Md Arafat Hossen, Actuarial Analyst and prospective PhD student in Biostatistics. Research in survival analysis, Bayesian spatio-temporal modeling and public health in Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c2433;
+    --muted: #5b6474;
+    --line: #e3e6eb;
+    --bg: #fbfbf9;
+    --card: #ffffff;
+    --accent: #1f4e79;
+    --accent-soft: #e8eff6;
+    --warm: #b5651d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251,251,249,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .nav-name { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 18px; color: var(--ink); }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+  .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 14px; cursor: pointer; color: var(--ink); }
+
+  main { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 200px 1fr; gap: 44px;
+    align-items: center; padding: 64px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .photo-wrap {
+    width: 200px; height: 200px; border-radius: 50%; overflow: hidden;
+    background: var(--accent-soft); display: flex; align-items: center; justify-content: center;
+    border: 4px solid #fff; box-shadow: 0 2px 14px rgba(28,36,51,0.10);
+  }
+  .photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .initials { font-family: "Source Serif 4", Georgia, serif; font-size: 56px; color: var(--accent); font-weight: 600; }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 42px; line-height: 1.15; font-weight: 700; }
+  .role { color: var(--warm); font-weight: 600; font-size: 15px; letter-spacing: 0.02em; margin: 8px 0 16px; }
+  .bio { color: #333b49; max-width: 620px; }
+  .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .btn {
+    display: inline-block; padding: 9px 16px; border-radius: 6px;
+    font-size: 14px; font-weight: 500; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: #173d60; color: #fff; }
+
+  /* Sections */
+  section { padding: 52px 0 8px; scroll-margin-top: 60px; }
+  h2 {
+    font-family: "Source Serif 4", Georgia, serif; font-size: 28px; font-weight: 600;
+    margin-bottom: 22px; display: flex; align-items: center; gap: 14px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h3 { font-size: 16px; font-weight: 600; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 7px 14px; border-radius: 20px; font-size: 14px; font-weight: 500;
+  }
+
+  .item {
+    display: grid; grid-template-columns: 150px 1fr; gap: 24px;
+    padding: 18px 0; border-bottom: 1px dashed var(--line);
+  }
+  .item:last-child { border-bottom: none; }
+  .when { color: var(--muted); font-size: 14px; padding-top: 1px; }
+  .where { color: var(--muted); font-size: 14px; }
+  .item ul { margin: 8px 0 0 18px; color: #333b49; font-size: 15px; }
+  .item li { margin-bottom: 4px; }
+  .note { color: #333b49; font-size: 15px; margin-top: 6px; }
+
+  .pub-group { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 8px 0 12px; }
+  .pub {
+    background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 6px; padding: 16px 18px; margin-bottom: 12px;
+  }
+  .pub.wip { border-left-color: var(--warm); }
+  .pub-title { font-weight: 600; font-size: 15.5px; }
+  .pub-meta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+    margin-left: 6px; vertical-align: 1px;
+  }
+  .badge.pub-b { background: var(--accent-soft); color: var(--accent); }
+  .badge.wip-b { background: #f7ece2; color: var(--warm); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .card p, .card li { font-size: 15px; color: #333b49; }
+  .card ul { margin-left: 18px; margin-top: 6px; }
+
+  .blog-box {
+    background: var(--accent); color: #fff; border-radius: 10px; padding: 28px 30px;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .blog-box p { color: #dbe6f1; font-size: 15px; margin-top: 4px; }
+  .blog-box .btn { background: #fff; color: var(--accent); border-color: #fff; }
+
+  footer {
+    border-top: 1px solid var(--line); text-align: center; color: var(--muted);
+    font-size: 13px; padding: 28px 24px;
+  }
+
+  /* Mobile */
+  @media (max-width: 760px) {
+    .menu-btn { display: block; }
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      flex-direction: column; gap: 0; padding: 8px 24px 14px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 8px 0; }
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 24px; padding-top: 40px; }
+    .photo-wrap { width: 160px; height: 160px; margin: 0 auto; }
+    .bio { margin: 0 auto; }
+    .buttons { justify-content: center; }
+    h1 { font-size: 32px; }
+    .item { grid-template-columns: 1fr; gap: 4px; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-name">Md Arafat Hossen</a>
+    <button class="menu-btn" onclick="document.getElementById('links').classList.toggle('open')">Menu</button>
+    <div class="nav-links" id="links">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="photo-wrap">
+      <!-- Upload your photo as photo.jpg in the same folder. Until then, initials show. -->
+      <img src="photo.jpg" alt="Md Arafat Hossen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <span class="initials" style="display:none">MAH</span>
+    </div>
+    <div>
+      <h1>Md Arafat Hossen</h1>
+      <p class="role">Actuarial Analyst &nbsp;·&nbsp; Prospective PhD Student in Biostatistics</p>
+      <p class="bio">
+        I am an Actuarial Analyst at Guardian Life Insurance Limited in Dhaka, Bangladesh.
+        I hold B.Sc. (Hons.) and M.Sc. degrees in Statistics from Jahangirnagar University.
+        My research applies survival analysis, Bayesian and spatio-temporal models, and machine
+        learning to public health questions in Bangladesh and other low- and middle-income countries,
+        mostly using large national survey data.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="cv.pdf" target="_blank">Download CV</a>
+        <a class="btn" href="mailto:arafathossen.stat46@gmail.com">Email</a>
+        <a class="btn" href="https://github.com/arafat-hossen58" target="_blank">GitHub</a>
+        <!-- Add your links: replace # with your profile URLs, or delete the line -->
+        <a class="btn" href="#" target="_blank">Google Scholar</a>
+        <a class="btn" href="#" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== RESEARCH INTERESTS ===== -->
+  <section id="research">
+    <h2>Research Interests</h2>
+    <div class="tags">
+      <span class="tag">Survival analysis</span>
+      <span class="tag">Shared frailty models</span>
+      <span class="tag">Bayesian spatio-temporal modeling</span>
+      <span class="tag">Machine learning for health prediction</span>
+      <span class="tag">Maternal and child health</span>
+      <span class="tag">Infectious disease (dengue)</span>
+      <span class="tag">Time series and seasonal adjustment</span>
+      <span class="tag">Demographic and Health Surveys (DHS)</span>
+    </div>
+  </section>
+
+  <!-- ===== PUBLICATIONS ===== -->
+  <section id="publications">
+    <h2>Publications</h2>
+
+    <p class="pub-group">Published</p>
+    <div class="pub">
+      <div class="pub-title">Text Mining and Sentiment Analysis of Newspaper Headlines <span class="badge pub-b">Journal article</span></div>
+      <div class="pub-meta"><strong>Hossen, M. A.</strong>, Karimuzzaman, M., Hossain, M. M., &amp; Rahman, A. (2021). <em>Information</em>, 12(10), 414.
+        <a href="https://doi.org/10.3390/info12100414" target="_blank">doi.org/10.3390/info12100414</a></div>
+    </div>
+
+    <p class="pub-group" style="margin-top:26px">Manuscripts in Preparation</p>
+    <div class="pub wip">
+      <div class="pub-title">The impact of anxiety, sleep quality, social media use, and socioeconomic background on academic performance in Bangladeshi public university students: A structural equation modeling approach <span class="badge wip-b">In preparation</span></div>
+      <div class="pub-meta">Rana, S. A., <strong>Hossen, M. A.</strong>, Rahman, M. A., &amp; Tasnim, S. Target journal: <em>PLOS ONE</em>.
+        <a href="https://doi.org/10.64898/2026.08.18.26360659" target="_blank">doi.org/10.64898/2026.08.18.26360659</a></div>
+    </div>
+    <div class="pub wip">
+      <div class="pub-title">Temporal outweighs spatial heterogeneity in under-five mortality in Bangladesh: A shared frailty survival analysis of pooled BDHS 2007–2022 <span class="badge wip-b">In preparation</span></div>
+    </div>
+    <div class="pub wip">
+      <div class="pub-title">A machine learning-based predictive modeling of chronic non-communicable disease multimorbidity: Pattern, correlates, and treatment barriers among rural people in Bangladesh <span class="badge wip-b">In preparation</span></div>
+    </div>
+    <div class="pub wip">
+      <div class="pub-title">Inequities in HPV vaccination and cervical cancer prevention practices in low- and middle-income countries: A cross-country study <span class="badge wip-b">In preparation</span></div>
+    </div>
+    <div class="pub wip">
+      <div class="pub-title">A Bayesian spatio-temporal analysis of dengue outbreaks in Bangladesh: Trends and patterns from 2019 to 2024 <span class="badge wip-b">In preparation</span></div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="item">
+      <div class="when">Feb 2026 – Present</div>
+      <div>
+        <h3>Actuarial Analyst</h3>
+        <div class="where">Actuarial Functions and Reinsurance Department, Guardian Life Insurance Limited, Dhaka</div>
+        <ul>
+          <li>Apply statistical models to policyholder data for risk assessment, uncertainty quantification and predictive analysis.</li>
+          <li>Build reproducible analysis workflows in R, Python and Excel, and automate statistical calculations.</li>
+          <li>Present analytical findings to stakeholders across teams.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Oct 2022 – Dec 2025</div>
+      <div>
+        <h3>Research Assistant</h3>
+        <div class="where">Supervised by Prof. Nahid Salma, Jahangirnagar University</div>
+        <ul>
+          <li>Reviewed literature and prepared research proposals for internal and external funding.</li>
+          <li>Ran data simulations for different algorithms in R and applied statistical models.</li>
+          <li>Wrote manuscripts and research reports.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Jan 2019 – Feb 2020</div>
+      <div>
+        <h3>Research Assistant</h3>
+        <div class="where">Supervised by Dr. Md. Moyazzem Hossain, Jahangirnagar University</div>
+        <ul>
+          <li>Led a team of student researchers on research projects.</li>
+          <li>Applied MCMC methods to fit Bayesian models.</li>
+          <li>Identified research topics based on secondary data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <h3>Selected Projects</h3>
+        <ul>
+          <li><strong>Data Analyst</strong>, Chronic Disease Multimorbidity Study</li>
+          <li><strong>Field Research Assistant</strong>, Role of Nurses in Promoting Primary Healthcare Services in Rural Bangladesh: A Mixed Method Study</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Technical Skills</h3>
+        <ul>
+          <li><strong>Statistical tools:</strong> R, Python, Stata, SPSS, Minitab, SQL, WinBUGS</li>
+          <li><strong>Writing:</strong> LaTeX, Microsoft Word</li>
+          <li><strong>Survey tools:</strong> KoboToolbox, SurveyCTO</li>
+          <li><strong>References:</strong> Mendeley, Zotero</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education">
+    <h2>Education</h2>
+
+    <div class="item">
+      <div class="when">2020 – 2021</div>
+      <div>
+        <h3>M.Sc. in Statistics</h3>
+        <div class="where">Jahangirnagar University, Dhaka, Bangladesh</div>
+        <p class="note">Project: Assessing the performance of seasonal adjustment models for forecasting jute production in Bangladesh</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">2016 – 2020</div>
+      <div>
+        <h3>B.Sc. (Hons.) in Statistics</h3>
+        <div class="where">Jahangirnagar University, Dhaka, Bangladesh</div>
+        <p class="note">Project: Analyzing the production of cigarettes in Bangladesh: Comparison of seasonal adjustment methods and forecasting using X-13-ARIMA-SEATS</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEACHING, TRAINING, AWARDS ===== -->
+  <section id="teaching">
+    <h2>Teaching &amp; Service</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Teaching</h3>
+        <p style="margin-top:6px">Since 2018 I have tutored high school students in statistics and mathematics. I have run individual and group sessions for undergraduates on elementary and social statistics, and taught R and SPSS to university students.</p>
+      </div>
+      <div class="card">
+        <h3>Workshops Conducted</h3>
+        <ul>
+          <li>3-day training on Introduction to Stata, Jahangirnagar University Research Society (2023)</li>
+          <li>3-day training on Introduction to R, Statistics LEAD Club, Jahangirnagar University (2019)</li>
+          <li>Convenor, Statistics Fiesta 2017, Statistics LEAD Club</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Awards &amp; Scholarships</h3>
+        <ul>
+          <li>Champion (R programming), Inter-Department Programming Competition, Department of Statistics, Jahangirnagar University (2023)</li>
+          <li>Academic Merit Scholarship based on B.Sc. (Hons.) results (2016, 2017, 2019, 2020)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Leadership</h3>
+        <ul>
+          <li>Executive Member, Jahangirnagar University Research Club (2023–2024)</li>
+          <li>Assistant Management and Marketing Director, Statistics LEAD Club (2019–2021)</li>
+          <li>Executive Member, Jahangirnagar University Science Club (2017–2018)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG ===== -->
+  <section id="blog">
+    <h2>Blog</h2>
+    <div class="blog-box">
+      <div>
+        <h3 style="font-size:20px">Research notes and travel stories</h3>
+        <p>Posts on statistics, R tutorials and my travels.</p>
+      </div>
+      <!-- Replace # with your Blogger address, e.g. https://arafathossen.blogspot.com -->
+      <a class="btn" href="#" target="_blank">Read the blog →</a>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:arafathossen.stat46@gmail.com">arafathossen.stat46@gmail.com</a></p>
+    <p>Location: Dhaka, Bangladesh</p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Md Arafat Hossen
+</footer>
+
+</body>
+</html>
