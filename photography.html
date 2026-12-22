@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography | Md Arafat Hossen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #fafafa;
+    color: #222;
+    line-height: 1.6;
+  }
+
+  /* ---------- Menu (copy your existing menu here if it differs) ---------- */
+  nav {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav .name { font-weight: 600; font-size: 1.1rem; color: #222; text-decoration: none; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 18px; }
+  nav a { color: #444; text-decoration: none; font-size: 0.95rem; }
+  nav a:hover, nav a.active { color: #0b5ed7; }
+  nav a.active { font-weight: 600; }
+
+  /* ---------- Page header ---------- */
+  header.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 10px;
+  }
+  header.page h1 { font-size: 2rem; margin-bottom: 6px; }
+  header.page p { color: #666; }
+
+  /* ---------- Gallery grid ---------- */
+  .gallery {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+  .card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: #eee;
+  }
+  .card .info { padding: 12px 14px 16px; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .card .place { font-size: 0.85rem; color: #0b5ed7; margin-bottom: 4px; }
+  .card p { font-size: 0.9rem; color: #555; }
+
+  /* ---------- Big view (lightbox) ---------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 4px;
+  }
+  .lightbox .caption {
+    color: #eee;
+    text-align: center;
+    max-width: 800px;
+    margin-top: 14px;
+  }
+  .lightbox .caption h3 { font-size: 1.2rem; margin-bottom: 4px; }
+  .lightbox .caption .place { color: #8ab4ff; font-size: 0.9rem; margin-bottom: 4px; }
+  .lightbox .caption p { color: #ccc; font-size: 0.95rem; }
+  .lightbox button {
+    position: absolute;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: none;
+    font-size: 1.8rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .lightbox button:hover { background: rgba(255,255,255,0.25); }
+  .lightbox .close { top: 18px; right: 18px; font-size: 1.5rem; }
+  .lightbox .prev { left: 18px; top: 50%; transform: translateY(-50%); }
+  .lightbox .next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+  footer { text-align: center; color: #888; font-size: 0.85rem; padding: 20px; }
+
+  @media (max-width: 600px) {
+    header.page h1 { font-size: 1.6rem; }
+    .lightbox .prev, .lightbox .next { top: auto; bottom: 18px; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== MENU: make the links match the pages you already have ===== -->
+<nav>
+  <div class="wrap">
+    <a class="name" href="index.html">Md Arafat Hossen</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#publications">Publications</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="photography.html" class="active">Photography</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page">
+  <h1>Photography</h1>
+  <p>Moments from my travels across Bangladesh and beyond. Click any photo to see it larger.</p>
+</header>
+
+<main class="gallery" id="gallery"></main>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="closeBtn" aria-label="Close">&times;</button>
+  <button class="prev" id="prevBtn" aria-label="Previous photo">&#8249;</button>
+  <img id="lbImg" src="" alt="">
+  <div class="caption">
+    <h3 id="lbTitle"></h3>
+    <div class="place" id="lbPlace"></div>
+    <p id="lbText"></p>
+  </div>
+  <button class="next" id="nextBtn" aria-label="Next photo">&#8250;</button>
+</div>
+
+<footer>&copy; Md Arafat Hossen. All photos are my own.</footer>
+
+<script>
+  /* =========================================================
+     ADD YOUR PHOTOS HERE
+     1. Upload the photo into the "photos" folder of your repo.
+     2. Copy one block below and change the four lines.
+     Order here = order on the page (newest first works well).
+     ========================================================= */
+  const photos = [
+    {
+      file: "photos/sample-1.jpg",
+      title: "Sunrise over the hills",
+      place: "Sajek Valley, Rangamati",
+      caption: "Clouds rolling under the hills at 5:30 in the morning."
+    },
+    {
+      file: "photos/sample-2.jpg",
+      title: "Boats on the river",
+      place: "Ratargul, Sylhet",
+      caption: "Wooden boats waiting for visitors after the rain."
+    },
+    {
+      file: "photos/sample-3.jpg",
+      title: "Evening at the beach",
+      place: "Cox's Bazar",
+      caption: "The longest sea beach, quiet just before sunset."
+    }
+  ];
+
+  /* ----- No need to change anything below this line ----- */
+  const gallery = document.getElementById("gallery");
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbTitle = document.getElementById("lbTitle");
+  const lbPlace = document.getElementById("lbPlace");
+  const lbText = document.getElementById("lbText");
+  let current = 0;
+
+  photos.forEach((p, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <img src="${p.file}" alt="${p.title}" loading="lazy">
+      <div class="info">
+        <h3>${p.title}</h3>
+        ${p.place ? `<div class="place">${p.place}</div>` : ""}
+        ${p.caption ? `<p>${p.caption}</p>` : ""}
+      </div>`;
+    card.addEventListener("click", () => openPhoto(i));
+    gallery.appendChild(card);
+  });
+
+  function openPhoto(i) {
+    current = i;
+    const p = photos[i];
+    lbImg.src = p.file;
+    lbImg.alt = p.title;
+    lbTitle.textContent = p.title;
+    lbPlace.textContent = p.place || "";
+    lbText.textContent = p.caption || "";
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closePhoto() {
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function step(n) {
+    openPhoto((current + n + photos.length) % photos.length);
+  }
+
+  document.getElementById("closeBtn").onclick = closePhoto;
+  document.getElementById("prevBtn").onclick = () => step(-1);
+  document.getElementById("nextBtn").onclick = () => step(1);
+  lb.addEventListener("click", e => { if (e.target === lb) closePhoto(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closePhoto();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+</script>
+</body>
+</html>
